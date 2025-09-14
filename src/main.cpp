@@ -1,12 +1,14 @@
 #include <string>
+
 #include <SFML/Graphics.hpp>
+
 #include "Controller.hpp"
 
 sf::RenderWindow *W;
 void handle_events(Controller&, sf::Event&);
 
 int main(int argc, char** argv) {
-    std::string fname = (argc > 1) ? argv[1] : "default.conf";
+    std::string fname = (argc > 1) ? argv[1] : "";
     Controller CTRL(fname);
     W = CTRL.window();
 

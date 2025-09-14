@@ -7,7 +7,7 @@ LDFLAGS = -lsfml-system -lsfml-graphics -lsfml-window
 SRC_DIR := src
 INC_DIR := include
 BUILD_DIR := build
-BIN := culture
+BIN := cellscape.bin
 
 # File lists
 SRCS := $(wildcard $(SRC_DIR)/*.cpp)

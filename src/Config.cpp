@@ -3,13 +3,20 @@
 #include <iostream>
 #include <sstream>
 #include <unordered_map>
+
 #include "Config.hpp"
+#include "Pos.hpp"
+
+Config::Config() {}
 
 Config::Config(std::string fname) {
     load(fname);
 }
 
 void Config::load(std::string fname) {
+    if (fname == "") return;
+    SRC.clear();
+
     std::ifstream f(fname);
     if (!f) {
         f.open("config/" + fname);
@@ -23,6 +30,13 @@ void Config::load(std::string fname) {
         { "GRID",  [](const std::string& s, Config* c) { c->GRID  = std::stoi(s); } },
         { "FPS",   [](const std::string& s, Config* c) { c->FPS   = std::stoi(s); } },
         { "TITLE", [](const std::string& s, Config* c) { c->TITLE = s;            } },
+        { "SRC",   [](const std::string& s, Config* c) {
+            std::size_t ix = s.find(',');
+            if (ix == std::string::npos)
+                { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
+            int x = std::stoi(s.substr(0, ix)), y = std::stoi(s.substr(ix + 1));
+            c->SRC.push_back(Pos(x, y));
+        } },
     };
 
     std::string ln, key, val;
@@ -44,6 +58,15 @@ void Config::load(std::string fname) {
     }
 }
 
-void Config::error(std::ostringstream& oss) {
-    std::cerr << oss.str() << std::endl; exit(0);
+void Config::error(std::ostringstream& oss) const {
+    std::cerr << oss.str() << std::endl;
+    exit(0);
+}
+
+void Config::print() const {
+    std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
+    std::cout << "\nGRID: "<< GRID << "\nSOURCES:\n";
+    for (const Pos& s : SRC) {
+        std::cout << s.x << "," << s.y << std::endl;
+    }
 }

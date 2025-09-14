@@ -1,6 +1,12 @@
+#ifndef CS_CTRL_HPP
+#define CS_CTRL_HPP
+
 #include <string>
+
 #include <SFML/Graphics.hpp>
+
 #include "Config.hpp"
+#include "Grid.hpp"
 
 class Controller {
     Config CFG;
@@ -10,12 +16,14 @@ class Controller {
     Grid GRID;
 
 public:
-    Controller()                               { init_window(); };
-    Controller(std::string fname) : CFG(fname) { init_window(); };
-    Controller(Config& cfg)       : CFG(cfg)   { init_window(); };
+    Controller();
+    Controller(std::string);
+    Controller(Config);
 
     void handle_events(sf::Event&);
     void update();
 
     sf::RenderWindow* window();
 };
+
+#endif
