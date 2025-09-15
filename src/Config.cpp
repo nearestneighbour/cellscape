@@ -25,17 +25,22 @@ void Config::load(std::string fname) {
     }
 
     const std::unordered_map<std::string, void(*)(const std::string&, Config*)> ConfMap {
-        { "WINW",  [](const std::string& s, Config* c) { c->WINW  = std::stoi(s); } },
-        { "WINH",  [](const std::string& s, Config* c) { c->WINH  = std::stoi(s); } },
-        { "GRID",  [](const std::string& s, Config* c) { c->GRID  = std::stoi(s); } },
-        { "FPS",   [](const std::string& s, Config* c) { c->FPS   = std::stoi(s); } },
-        { "TITLE", [](const std::string& s, Config* c) { c->TITLE = s;            } },
-        { "SRC",   [](const std::string& s, Config* c) {
-            std::size_t ix = s.find(',');
-            if (ix == std::string::npos)
+        { "WINW",    [](const std::string& s, Config* c) { c->WINW    = std::stoi(s); } },
+        { "WINH",    [](const std::string& s, Config* c) { c->WINH    = std::stoi(s); } },
+        { "GRID",    [](const std::string& s, Config* c) { c->GRID    = std::stoi(s); } },
+        { "FPS",     [](const std::string& s, Config* c) { c->FPS     = std::stoi(s); } },
+        { "TITLE",   [](const std::string& s, Config* c) { c->TITLE   = s;            } },
+        { "DIVIDE",  [](const std::string& s, Config* c) { c->DIVIDE  = std::stoi(s); } },
+        { "HUEDIFF", [](const std::string& s, Config* c) { c->HUEDIFF = std::stoi(s); } },
+        { "MAXDIFF", [](const std::string& s, Config* c) { c->MAXDIFF = std::stoi(s); } },
+        { "SRC",     [](const std::string& s, Config* c) {
+            std::size_t ix1 = s.find(','), ix2 = s.rfind(',');
+            if (ix1 == std::string::npos || ix2 == std::string::npos)
                 { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
-            int x = std::stoi(s.substr(0, ix)), y = std::stoi(s.substr(ix + 1));
-            c->SRC.push_back(Pos(x, y));
+            int x = std::stoi(s.substr(0, ix1));
+            int y = std::stoi(s.substr(ix1 + 1, ix2));
+            int h = std::stoi(s.substr(ix2 + 1));
+            c->SRC.emplace(Pos(x, y), h);
         } },
     };
 
@@ -66,7 +71,7 @@ void Config::error(std::ostringstream& oss) const {
 void Config::print() const {
     std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
     std::cout << "\nGRID: "<< GRID << "\nSOURCES:\n";
-    for (const Pos& s : SRC) {
-        std::cout << s.x << "," << s.y << std::endl;
+    for (const auto& [p, h] : SRC) {
+        std::cout << p.x << "," << p.y<< "," << h << std::endl;
     }
 }

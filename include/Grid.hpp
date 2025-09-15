@@ -5,29 +5,26 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "Cell.hpp"
 #include "Config.hpp"
 #include "Pos.hpp"
 
 class Grid {
-    struct Cell {
-        Pos p;
-        int hue;
-        unsigned char alpha;
-        bool src = false;
-        sf::Color rgba();
-    };
-
+    const Config& CFG;
     const int G, W, H;
-    std::unordered_map<Pos, Cell, Pos::Hash> GRID;
-
     sf::RenderWindow& WIN;
     sf::RectangleShape R;
+
+    std::unordered_map<Pos, Cell, Pos::Hash> GRID;
+    typedef std::unordered_map<Pos, Cell, Pos::Hash>::iterator iterator;
 
 public:
     Grid(const Config&, sf::RenderWindow&);
 
     void update();
     void draw();
+
+    int shift_hue(int);
 };
 
 #endif

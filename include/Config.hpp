@@ -1,7 +1,7 @@
 #ifndef CS_CFG_HPP
 #define CS_CFG_HPP
 
-#include <list>
+#include <unordered_map>
 #include <string>
 #include <sstream>
 
@@ -9,10 +9,11 @@
 
 struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
-
     std::string TITLE = "CELLSCAPE";
 
-    std::list<Pos> SRC{Pos(1, 1)};
+    int DIVIDE = 2, HUEDIFF = 6, MAXDIFF = 30;
+
+    std::unordered_map<Pos, int, Pos::Hash> SRC{{Pos(1, 1), 0}};
 
     Config();
     Config(std::string);

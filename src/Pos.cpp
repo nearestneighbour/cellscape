@@ -4,6 +4,8 @@
 
 #include "Pos.hpp"
 
+Pos::Pos() {}
+
 Pos::Pos(int x, int y): x(x), y(y) {}
 
 /*template <class T>

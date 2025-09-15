@@ -8,8 +8,9 @@
 struct Pos {
     int x, y;
 
+    Pos();
     Pos(int, int);
-    
+
     template <class T>
     Pos(sf::Vector2<T> v) : x(static_cast<T>(v.x)), y(static_cast<T>(v.y)) {};
 
