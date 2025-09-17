@@ -15,8 +15,9 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
 }
 
 void Grid::update() { // TODO: clean up code
-    for (auto it = GRID.begin(); it != GRID.end();) {
+    for (Grid::iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
+        
         int prob = CFG.DIVIDE * (std::rand() % 256);
 
         if (c.alpha > prob) {
@@ -25,17 +26,11 @@ void Grid::update() { // TODO: clean up code
                 tgt = p + Pos::DIR[std::rand() % 4];
             }
 
-            iterator it = GRID.find(tgt);
+            Grid::iterator itt = GRID.find(tgt);
 
-            if (it == GRID.end() && c.alpha > 1) {
-                 unsigned char alpha = c.alpha / 2;
-                 int hue = c.shift(CFG.HUEDIFF);
-
-                 c.alpha -= alpha;
-                 GRID.emplace(tgt, Cell(false, tgt, hue, alpha));
-            } else {
-                Cell& peer = it->second;
-                if (peer.src) continue; // TODO: bordering source makes it less likely to act?
+            if (itt != GRID.end()) {
+                Cell& peer = itt->second;
+                //if (peer.src) continue;
 
                 if (c.diff(peer) < CFG.MAXDIFF) { // TODO: make stochastic
                     c.alpha += (peer.alpha - c.alpha) / 2;
@@ -45,8 +40,14 @@ void Grid::update() { // TODO: clean up code
                         peer.hue = c.hue;
                     }
                 }
+            } else if (c.alpha > 1) {
+                 unsigned char alpha = c.alpha / 2;
+                 int hue = c.shift(CFG.HUEDIFF);
+
+                 c.alpha -= alpha;
+                 GRID.emplace(tgt, Cell(false, tgt, hue, alpha));
+                }
             }
-        }
 
         if (c.src) {
             c.alpha = 255;
@@ -61,7 +62,7 @@ void Grid::update() { // TODO: clean up code
 
 void Grid::draw() {
     for (auto& [p, c] : GRID) {
-        R.setPosition(c.p * G);
+        R.setPosition(p * G);
         R.setFillColor(c.rgba());
         WIN.draw(R);
     }
