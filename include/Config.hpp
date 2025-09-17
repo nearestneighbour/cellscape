@@ -1,7 +1,7 @@
 #ifndef CS_CFG_HPP
 #define CS_CFG_HPP
 
-#include <unordered_map>
+#include <list>
 #include <string>
 #include <sstream>
 
@@ -13,7 +13,13 @@ struct Config {
 
     int DIVIDE = 2, HUEDIFF = 6, MAXDIFF = 30;
 
-    std::unordered_map<Pos, int, Pos::Hash> SRC{{Pos(1, 1), 0}};
+    struct Source {
+        static const unsigned char COMMAS;
+        Pos p;
+        int h;
+        unsigned char a;
+    };
+    std::list<Source> SRC{ { Pos(1, 1), 0, 255 } };
 
     Config();
     Config(std::string);

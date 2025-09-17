@@ -8,8 +8,8 @@
 Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
                                                         W(CFG.WINW/G), H(CFG.WINH/G),
                                                         WIN(win), R(sf::Vector2f(G, G)) {
-    for (const auto& [p, h] : cfg.SRC) {
-        GRID.emplace(p, Cell(true, p, h, 255));
+    for (const Config::Source& s : cfg.SRC) {
+        GRID.emplace(s.p, Cell(true, s.p, s.h, s.a));
     }
     std::srand(1);
 }
@@ -17,7 +17,7 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
 void Grid::update() { // TODO: clean up code
     for (Grid::iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
-        
+
         int prob = CFG.DIVIDE * (std::rand() % 256);
 
         if (c.alpha > prob) {

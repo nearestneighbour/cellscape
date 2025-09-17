@@ -1,8 +1,8 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <list>
 #include <sstream>
-#include <unordered_map>
 
 #include "Config.hpp"
 #include "Pos.hpp"
@@ -34,13 +34,14 @@ void Config::load(std::string fname) {
         { "HUEDIFF", [](const std::string& s, Config* c) { c->HUEDIFF = std::stoi(s); } },
         { "MAXDIFF", [](const std::string& s, Config* c) { c->MAXDIFF = std::stoi(s); } },
         { "SRC",     [](const std::string& s, Config* c) {
-            std::size_t ix1 = s.find(','), ix2 = s.rfind(',');
-            if (ix1 == std::string::npos || ix2 == std::string::npos)
+            std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
+            if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
                 { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
-            int x = std::stoi(s.substr(0, ix1));
-            int y = std::stoi(s.substr(ix1 + 1, ix2));
-            int h = std::stoi(s.substr(ix2 + 1));
-            c->SRC.emplace(Pos(x, y), h);
+            c->SRC.push_back({
+                Pos(std::stoi(s.substr(0, ix1)), std::stoi(s.substr(ix1+1, ix2))),
+                std::stoi(s.substr(ix2+1, ix3)),
+                static_cast<unsigned char>(std::stoi(s.substr(ix3+1)))
+            });
         } },
     };
 
@@ -71,7 +72,7 @@ void Config::error(std::ostringstream& oss) const {
 void Config::print() const {
     std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
     std::cout << "\nGRID: "<< GRID << "\nSOURCES:\n";
-    for (const auto& [p, h] : SRC) {
-        std::cout << p.x << "," << p.y<< "," << h << std::endl;
+    for (const Source& s : SRC) {
+        std::cout << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;
     }
 }
