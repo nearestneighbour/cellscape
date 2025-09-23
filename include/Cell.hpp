@@ -8,7 +8,7 @@ class Cell {
     const Pos p;
 
     short int hue;
-    unsigned char alpha;
+    float alpha;
 
 public:
     Cell(bool, const Pos&, short int, unsigned char);

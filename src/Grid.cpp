@@ -18,7 +18,7 @@ void Grid::update() {
     for (Grid::iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
 
-        if (c.act(CFG.DIVIDE)) {
+        if (c.act(CFG.NORM)) {
             Pos tgt = p + Pos::DIR[std::rand() % 4];
             Grid::iterator itt = GRID.find(tgt);
             while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {

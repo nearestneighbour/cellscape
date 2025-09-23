@@ -11,8 +11,8 @@ struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
     std::string TITLE = "CELLSCAPE";
 
-    int DIVIDE = 2, HUESHIFT = 6, MAXDIFF = 30;
-    int FADE = 1;
+    int NORM = 10, HUESHIFT = 6, MAXDIFF = 30;
+    float FADE = 0.1;
 
     struct Source {
         static const unsigned char COMMAS;
@@ -20,7 +20,7 @@ struct Config {
         int h;
         unsigned char a;
     };
-    std::list<Source> SRC{ { Pos(1, 1), 0, 255 } };
+    std::list<Source> SRC{ { Pos(10, 10), 0, 255 } };
 
     Config();
     Config(std::string);

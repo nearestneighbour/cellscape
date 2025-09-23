@@ -30,10 +30,10 @@ void Config::load(std::string fname) {
         { "GRID",     [](const std::string& s, Config* c) { c->GRID     = std::stoi(s); } },
         { "FPS",      [](const std::string& s, Config* c) { c->FPS      = std::stoi(s); } },
         { "TITLE",    [](const std::string& s, Config* c) { c->TITLE    = s;            } },
-        { "DIVIDE",   [](const std::string& s, Config* c) { c->DIVIDE   = std::stoi(s); } },
+        { "NORM",     [](const std::string& s, Config* c) { c->NORM     = std::stoi(s); } },
         { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
         { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
-        { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stoi(s); } },
+        { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stof(s); } },
         { "SRC",      [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
@@ -72,8 +72,8 @@ void Config::error(std::ostringstream& oss) const {
 
 void Config::print() const {
     std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
-    std::cout << "\nGRID: "<< GRID << "\nDIVIDE: " << DIVIDE;
-    std::cout << "\nHUESHIFT: " << HUESHIFT << "\nMAXDIFF: " << MAXDIFF;
+    std::cout << "\nGRID: "<< GRID << "\nNORM: " << NORM << "\nHUESHIFT: " << HUESHIFT;
+    std::cout << "\nMAXDIFF: " << MAXDIFF << "\nFADE: " << FADE;
     std::cout << "\nSOURCES:\n";
     for (const Source& s : SRC) {
         std::cout << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;

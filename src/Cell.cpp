@@ -10,9 +10,9 @@ Cell::Cell(bool s, const Pos& p, short int h, unsigned char a)
 
 }
 
-bool Cell::is_source()  { return src;   }
-int  Cell::get_alpha()  { return alpha; }
-int  Cell::get_hue()    { return hue;   }
+bool Cell::is_source()  { return src; }
+int  Cell::get_alpha()  { return static_cast<int>(alpha); }
+int  Cell::get_hue()    { return hue; }
 
 bool Cell::act(int prob) {
     return alpha > prob * (std::rand() % 256);
