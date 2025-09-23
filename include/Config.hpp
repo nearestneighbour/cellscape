@@ -11,7 +11,8 @@ struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
     std::string TITLE = "CELLSCAPE";
 
-    int DIVIDE = 2, HUEDIFF = 6, MAXDIFF = 30;
+    int DIVIDE = 2, HUESHIFT = 6, MAXDIFF = 30;
+    int FADE = 1;
 
     struct Source {
         static const unsigned char COMMAS;

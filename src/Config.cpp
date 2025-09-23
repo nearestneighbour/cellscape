@@ -25,15 +25,16 @@ void Config::load(std::string fname) {
     }
 
     const std::unordered_map<std::string, void(*)(const std::string&, Config*)> ConfMap {
-        { "WINW",    [](const std::string& s, Config* c) { c->WINW    = std::stoi(s); } },
-        { "WINH",    [](const std::string& s, Config* c) { c->WINH    = std::stoi(s); } },
-        { "GRID",    [](const std::string& s, Config* c) { c->GRID    = std::stoi(s); } },
-        { "FPS",     [](const std::string& s, Config* c) { c->FPS     = std::stoi(s); } },
-        { "TITLE",   [](const std::string& s, Config* c) { c->TITLE   = s;            } },
-        { "DIVIDE",  [](const std::string& s, Config* c) { c->DIVIDE  = std::stoi(s); } },
-        { "HUEDIFF", [](const std::string& s, Config* c) { c->HUEDIFF = std::stoi(s); } },
-        { "MAXDIFF", [](const std::string& s, Config* c) { c->MAXDIFF = std::stoi(s); } },
-        { "SRC",     [](const std::string& s, Config* c) {
+        { "WINW",     [](const std::string& s, Config* c) { c->WINW     = std::stoi(s); } },
+        { "WINH",     [](const std::string& s, Config* c) { c->WINH     = std::stoi(s); } },
+        { "GRID",     [](const std::string& s, Config* c) { c->GRID     = std::stoi(s); } },
+        { "FPS",      [](const std::string& s, Config* c) { c->FPS      = std::stoi(s); } },
+        { "TITLE",    [](const std::string& s, Config* c) { c->TITLE    = s;            } },
+        { "DIVIDE",   [](const std::string& s, Config* c) { c->DIVIDE   = std::stoi(s); } },
+        { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
+        { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
+        { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stoi(s); } },
+        { "SRC",      [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
                 { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
@@ -71,7 +72,9 @@ void Config::error(std::ostringstream& oss) const {
 
 void Config::print() const {
     std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
-    std::cout << "\nGRID: "<< GRID << "\nSOURCES:\n";
+    std::cout << "\nGRID: "<< GRID << "\nDIVIDE: " << DIVIDE;
+    std::cout << "\nHUESHIFT: " << HUESHIFT << "\nMAXDIFF: " << MAXDIFF;
+    std::cout << "\nSOURCES:\n";
     for (const Source& s : SRC) {
         std::cout << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;
     }

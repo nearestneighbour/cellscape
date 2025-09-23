@@ -14,49 +14,32 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
     std::srand(1);
 }
 
-void Grid::update() { // TODO: clean up code
+void Grid::update() {
     for (Grid::iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
 
-        int prob = CFG.DIVIDE * (std::rand() % 256);
-
-        if (c.alpha > prob) {
+        if (c.act(CFG.DIVIDE)) {
             Pos tgt = p + Pos::DIR[std::rand() % 4];
-            while (!tgt.inside(W, H)) {
-                tgt = p + Pos::DIR[std::rand() % 4];
-            }
-
             Grid::iterator itt = GRID.find(tgt);
+            while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {
+                tgt = p + Pos::DIR[std::rand() % 4];
+                itt = GRID.find(tgt);
+            }
 
             if (itt != GRID.end()) {
                 Cell& peer = itt->second;
-                //if (peer.src) continue;
-
-                if (c.diff(peer) < CFG.MAXDIFF) { // TODO: make stochastic
-                    c.alpha += (peer.alpha - c.alpha) / 2;
-                    peer.alpha += (c.alpha - peer.alpha) / 2;
-                } else {
-                    if (c.alpha > peer.alpha) {
-                        peer.hue = c.hue;
-                    }
-                }
-            } else if (c.alpha > 1) {
-                 unsigned char alpha = c.alpha / 2;
-                 int hue = c.shift(CFG.HUEDIFF);
-
-                 c.alpha -= alpha;
-                 GRID.emplace(tgt, Cell(false, tgt, hue, alpha));
-                }
+                c.engage(peer, CFG.MAXDIFF);
+            } else {
+                Cell newcell(false, tgt, c.get_hue(), 0);
+                if (c.engage(newcell, CFG.MAXDIFF, CFG.HUESHIFT))
+                    GRID.emplace(tgt, newcell);
             }
-
-        if (c.src) {
-            c.alpha = 255;
-        } else if (c.alpha <= 1) {
-            it = GRID.erase(it); continue;
-        } else {
-            c.alpha--;
         }
-        it++;
+
+        if (c.fade(CFG.FADE))
+            it = GRID.erase(it);
+        else
+            it++;
     }
 }
 

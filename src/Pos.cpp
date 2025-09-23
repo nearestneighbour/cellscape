@@ -8,14 +8,6 @@ Pos::Pos() {}
 
 Pos::Pos(int x, int y): x(x), y(y) {}
 
-/*template <class T>
-Pos::Pos(sf::Vector2<T> v) : x(static_cast<T>(v.x)), y(static_cast<T>(v.y)) {}
-
-template <class T>
-Pos::operator sf::Vector2<T>() const {
-    return sf::Vector2<T>(static_cast<T>(x), static_cast<T>(y));
-}*/
-
 bool Pos::operator==(const Pos& p) const {
     return (p.x == x && p.y == y);
 }
