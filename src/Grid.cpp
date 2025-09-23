@@ -50,3 +50,9 @@ void Grid::draw() {
         WIN.draw(R);
     }
 }
+
+bool Grid::add_src(int x, int y, int h, unsigned char a) {
+    if (h < 0) h = std::rand();
+    Pos p(x / CFG.GRID, y / CFG.GRID);
+    return (GRID.emplace(p, Cell(true, p, h, a)).second);
+}

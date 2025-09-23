@@ -17,12 +17,20 @@ void Controller::init_window() {
 }
 
 void Controller::handle_events(sf::Event &ev) {
-    // do something
+    if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left) {
+        GRID.add_src(ev.mouseButton.x, ev.mouseButton.y);
+    } else if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Space) {
+        paused = (!paused);
+    }
 }
 
-void Controller::update() {
+void Controller::update(bool clear, bool disp) {
+    if (paused) return;
+
+    if (clear) WIN.clear(sf::Color::Black);
     GRID.update();
     GRID.draw();
+    if (disp) WIN.display();
 }
 
 sf::RenderWindow* Controller::window() {

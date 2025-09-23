@@ -7,11 +7,11 @@ class Cell {
     const bool src = false;
     const Pos p;
 
-    short int hue;
+    int hue;
     float alpha;
 
 public:
-    Cell(bool, const Pos&, short int, unsigned char);
+    Cell(bool, const Pos&, int, unsigned char);
 
     bool is_source();
     int get_alpha();

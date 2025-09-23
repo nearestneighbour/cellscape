@@ -15,13 +15,15 @@ class Controller {
 
     Grid GRID;
 
+    bool paused = false;
+
 public:
     Controller();
     Controller(std::string);
     Controller(Config);
 
     void handle_events(sf::Event&);
-    void update();
+    void update(bool = true, bool = true);
 
     sf::RenderWindow* window();
 };

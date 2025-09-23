@@ -17,9 +17,7 @@ int main(int argc, char** argv) {
         while (W->pollEvent(ev))
             handle_events(CTRL, ev);
 
-        W->clear(sf::Color::Black);
         CTRL.update();
-        W->display();
     }
 
     return 0;
@@ -28,10 +26,8 @@ int main(int argc, char** argv) {
 void handle_events(Controller& c, sf::Event &ev) {
     if (ev.type == sf::Event::Closed) {
         W->close();
-    } else if (ev.type == sf::Event::MouseButtonPressed) { // change to escape
-        if (ev.mouseButton.button == sf::Mouse::Right) {
-            W->close();
-        }
+    } else if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Escape) {
+        W->close();
     } else {
         c.handle_events(ev);
     }

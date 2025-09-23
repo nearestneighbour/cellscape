@@ -5,7 +5,7 @@
 
 #include "Cell.hpp"
 
-Cell::Cell(bool s, const Pos& p, short int h, unsigned char a)
+Cell::Cell(bool s, const Pos& p, int h, unsigned char a)
 : src(s), p(p), hue(normalize(h)), alpha(a) {
 
 }

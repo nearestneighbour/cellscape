@@ -23,8 +23,7 @@ public:
 
     void update();
     void draw();
-
-    int shift_hue(int);
+    bool add_src(int, int, int = -1, unsigned char = 255);
 };
 
 #endif
