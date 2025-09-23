@@ -71,11 +71,16 @@ void Config::error(std::ostringstream& oss) const {
 }
 
 void Config::print() const {
-    std::cout << "FPS: " << FPS << "\nWIN: " << WINW << ", " << WINH;
-    std::cout << "\nGRID: "<< GRID << "\nNORM: " << NORM << "\nHUESHIFT: " << HUESHIFT;
-    std::cout << "\nMAXDIFF: " << MAXDIFF << "\nFADE: " << FADE;
-    std::cout << "\nSOURCES:\n";
+    std::cout << "WIN:      " << WINW     << ", " << WINH << std::endl;
+    std::cout << "GRID:     " << GRID     << std::endl;
+    std::cout << "FPS:      " << FPS      << std::endl;
+    std::cout << "TITLE:    " << TITLE    << std::endl;
+    std::cout << "NORM:     " << NORM     << std::endl;
+    std::cout << "HUESHIFT: " << HUESHIFT << std::endl;
+    std::cout << "MAXDIFF   " << MAXDIFF  << std::endl;
+    std::cout << "FADE:     " << FADE     << std::endl;
+    std::cout << "SOURCES:\n";
     for (const Source& s : SRC) {
-        std::cout << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;
+        std::cout << "  " << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;
     }
 }
