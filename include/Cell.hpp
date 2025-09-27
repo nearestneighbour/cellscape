@@ -4,26 +4,30 @@
 #include "Pos.hpp"
 
 class Cell {
-    const bool src = false;
+    bool src, food;
     const Pos p;
 
     int hue;
     float alpha;
 
 public:
-    Cell(bool, const Pos&, int, unsigned char);
+    Cell(bool, bool, const Pos&, int, unsigned char);
+    Cell(bool, bool, int, int, int, unsigned char);
 
-    bool is_source();
-    int get_alpha();
-    int get_hue();
+    bool is_source() const;
+    bool is_food() const;
+    Pos get_pos() const;
+    int get_alpha() const;
+    int get_hue() const;
 
-    bool act(int);
+    bool act(int) const;
     bool engage(Cell&, int, int = -1);
     bool fade(int);
 
     sf::Color rgba() const;
     int shift(int) const;
     int diff(Cell&) const;
+    void print() const;
 
     static int normalize(int);
 };

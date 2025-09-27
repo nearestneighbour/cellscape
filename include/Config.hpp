@@ -5,7 +5,7 @@
 #include <string>
 #include <sstream>
 
-#include "Pos.hpp"
+#include "Cell.hpp"
 
 struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
@@ -14,13 +14,10 @@ struct Config {
     int NORM = 10, HUESHIFT = 6, MAXDIFF = 30;
     float FADE = 0.1;
 
-    struct Source {
-        static const unsigned char COMMAS;
-        Pos p;
-        int h;
-        unsigned char a;
+    std::list<Cell> CELLS{
+        { true, false, 10, 10, 0, 255 },
+        { false, true, 13, 13, 0, 200 },
     };
-    std::list<Source> SRC{ { Pos(10, 10), 0, 255 } };
 
     Config();
     Config(std::string);

@@ -23,7 +23,8 @@ public:
 
     void update();
     void draw();
-    bool add_src(int, int, int = -1, unsigned char = 255);
+    bool add(bool, bool, const Pos&, int = -1, unsigned char = 255);
+    bool add(bool, bool, int, int, int = -1, unsigned char = 255);
 };
 
 #endif

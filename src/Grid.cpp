@@ -2,14 +2,15 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "Cell.hpp"
 #include "Grid.hpp"
 #include "Pos.hpp"
 
 Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
                                                         W(CFG.WINW/G), H(CFG.WINH/G),
                                                         WIN(win), R(sf::Vector2f(G, G)) {
-    for (const Config::Source& s : cfg.SRC) {
-        GRID.emplace(s.p, Cell(true, s.p, s.h, s.a));
+    for (const Cell& c : cfg.CELLS) {
+        GRID.emplace(c.get_pos(), c);
     }
     std::srand(1);
 }
@@ -30,7 +31,7 @@ void Grid::update() {
                 Cell& peer = itt->second;
                 c.engage(peer, CFG.MAXDIFF);
             } else {
-                Cell newcell(false, tgt, c.get_hue(), 0);
+                Cell newcell(false, false, tgt, c.get_hue(), 0);
                 if (c.engage(newcell, CFG.MAXDIFF, CFG.HUESHIFT))
                     GRID.emplace(tgt, newcell);
             }
@@ -51,8 +52,11 @@ void Grid::draw() {
     }
 }
 
-bool Grid::add_src(int x, int y, int h, unsigned char a) {
+bool Grid::add(bool s, bool f, const Pos& p, int h, unsigned char a) {
     if (h < 0) h = std::rand();
-    Pos p(x / CFG.GRID, y / CFG.GRID);
-    return (GRID.emplace(p, Cell(true, p, h, a)).second);
+    return (GRID.emplace(p, Cell(s, f, p, h, a)).second);
+}
+
+bool Grid::add(bool s, bool f, int x, int y, int h, unsigned char a) {
+    return add(s, f, Pos(x / CFG.GRID, y / CFG.GRID), h, a);
 }

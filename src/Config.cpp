@@ -15,7 +15,7 @@ Config::Config(std::string fname) {
 
 void Config::load(std::string fname) {
     if (fname == "") return;
-    SRC.clear();
+    CELLS.clear();
 
     std::ifstream f(fname);
     if (!f) {
@@ -34,15 +34,19 @@ void Config::load(std::string fname) {
         { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
         { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
         { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stof(s); } },
-        { "SRC",      [](const std::string& s, Config* c) {
+        { "CELL",     [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
+            std::size_t ix4 = s.find(',', ix3+1), ix5 = s.find(',', ix4+1);
             if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
                 { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
-            c->SRC.push_back({
-                Pos(std::stoi(s.substr(0, ix1)), std::stoi(s.substr(ix1+1, ix2))),
+            c->CELLS.push_back(Cell(
+                (s.substr(0, ix1) == "1"),
+                (s.substr(ix1+1, ix2) == "1"),
                 std::stoi(s.substr(ix2+1, ix3)),
-                static_cast<unsigned char>(std::stoi(s.substr(ix3+1)))
-            });
+                std::stoi(s.substr(ix3+1, ix4)),
+                std::stoi(s.substr(ix4+1, ix5)),
+                static_cast<unsigned char>(std::stoi(s.substr(ix5+1)))
+            ));
         } },
     };
 
@@ -79,8 +83,8 @@ void Config::print() const {
     std::cout << "HUESHIFT: " << HUESHIFT << std::endl;
     std::cout << "MAXDIFF   " << MAXDIFF  << std::endl;
     std::cout << "FADE:     " << FADE     << std::endl;
-    std::cout << "SOURCES:\n";
-    for (const Source& s : SRC) {
-        std::cout << "  " << s.p.x << "," << s.p.y<< "," << s.h << "," << (int)s.a << std::endl;
+    std::cout << "CELLS:\n";
+    for (const Cell& c : CELLS) {
+        c.print();
     }
 }

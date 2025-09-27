@@ -5,16 +5,20 @@
 
 #include "Cell.hpp"
 
-Cell::Cell(bool s, const Pos& p, int h, unsigned char a)
-: src(s), p(p), hue(normalize(h)), alpha(a) {
+Cell::Cell(bool s, bool f, const Pos& p, int h, unsigned char a)
+: src(s), food(f), p(p), hue(normalize(h)), alpha(a) {}
 
-}
+Cell::Cell(bool s, bool f, int x, int y, int h, unsigned char a)
+: Cell(s, f, Pos(x, y), h, a) {}
 
-bool Cell::is_source()  { return src; }
-int  Cell::get_alpha()  { return static_cast<int>(alpha); }
-int  Cell::get_hue()    { return hue; }
+bool Cell::is_source() const { return src; }
+bool Cell::is_food()   const { return food; }
+Pos  Cell::get_pos()   const { return p; }
+int  Cell::get_alpha() const { return static_cast<int>(alpha); }
+int  Cell::get_hue()   const { return hue; }
 
-bool Cell::act(int prob) {
+bool Cell::act(int prob) const {
+    if (food) return false;
     return alpha > prob * (std::rand() % 256);
 }
 
@@ -24,6 +28,9 @@ bool Cell::engage(Cell& c, int maxdiff, int hueshift) {
         int diff = (alpha - c.alpha) / 2;
         if (!src) alpha -= diff;
         c.alpha = diff;
+    } else if (c.food) {
+        c.food = false;
+        c.hue = hue;
     } else if (diff(c) > maxdiff){ // TODO: make stochastic
         if (alpha < c.alpha) // TODO; cost function for attack (e.g. diminish both by 20%)
             return false;
@@ -43,6 +50,7 @@ bool Cell::fade(int f) {
 }
 
 sf::Color Cell::rgba() const {
+    if (food) return sf::Color(alpha, alpha, alpha);
     int reg = hue / 60;
     int rem = (hue % 60) * 255 / 60;
 
@@ -73,6 +81,10 @@ int Cell::diff(Cell& c) const {
     int h = (hue - c.hue) % 360;
     while (h < 0) h += 360;
     return h;
+}
+
+void Cell::print() const {
+    std::cout << "  " << src << "," << food << "," << p.x << "," << p.y<< "," << hue << "," << (int)alpha << std::endl;
 }
 
 int Cell::normalize(int h) {

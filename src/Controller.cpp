@@ -17,8 +17,12 @@ void Controller::init_window() {
 }
 
 void Controller::handle_events(sf::Event &ev) {
-    if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left) {
-        GRID.add_src(ev.mouseButton.x, ev.mouseButton.y);
+    if (ev.type == sf::Event::MouseButtonPressed) {
+        if (ev.mouseButton.button == sf::Mouse::Left) {
+            GRID.add(true, false, ev.mouseButton.x, ev.mouseButton.y);
+        } else if (ev.mouseButton.button == sf::Mouse::Right) {
+            GRID.add(false, true, ev.mouseButton.x, ev.mouseButton.y, 0, 128);
+        }
     } else if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Space) {
         paused = (!paused);
     }
