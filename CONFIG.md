@@ -1,1 +1,40 @@
-## Config definitions (WIP)
+## Config file syntax
+
+* Lines starting with # are ignored
+* Lines are formatted as `KEY = VALUE`, spaces are removed (including within (string) values!).
+* Config files (.conf) stored in config/ can be loaded by their name, otherwise specify the relative or absolute path.
+* config/default.conf shows the default values, same as shown below.
+
+## Config settings definitions
+
+Setting  | Type   | Default   | Description
+---------|--------|-----------|------------
+WINW     | int    | 800       | Window width (px)
+WINH     | int    | 800       | Window height (px)
+GRID     | int    | 40        | Grid size (px)
+FPS      | int    | 30        | Frames per second
+TITLE    | string | CELLSCAPE | Window title
+PROB     | float  | 0.1       | Cell action probability; when PROB = 1.0, a Cell with alpha 255 has 100% chance to act
+HUESHIFT | int    | 6         | Shift in hue when a cell replicates
+MAXDIFF  | int    | 30        | Max difference in hue in order for a cell to recognize another as one of their own
+FADE     | float  | 0.1       | Decrease in alpha, per frame; when FADE = 1.0, Cell lifetime is 255 frames maximum
+
+### Placing cells in config
+
+Syntax: `CELL = source, food, x, y, hue, alpha`
+
+Term   | Type  | Description
+-------|-------|------------
+source | 0/1   | Whether Cell is a source (i.e. doesn't fade away)
+food   | 0/1   | Whether Cell is food (i.e. is neutral and doesn't act)
+x      | int   | Cell x position in grid
+y      | int   | Cell y position in grid
+hue    | int   | Cell hue indicates identity; value is mod 360
+alpha  | 0-255 | Cell strength indicates how likely cell is to act and/or how long it will live
+
+Default config regarding pre-existing cells:
+
+```
+CELL     = 1, 0, 10, 10, 0, 255
+CELL     = 0, 1, 13, 13, 0, 128
+```

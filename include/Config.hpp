@@ -11,7 +11,8 @@ struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
     std::string TITLE = "CELLSCAPE";
 
-    int NORM = 10, HUESHIFT = 6, MAXDIFF = 30;
+    float PROB = 0.1;
+    int HUESHIFT = 6, MAXDIFF = 30;
     float FADE = 0.1;
 
     std::list<Cell> CELLS{

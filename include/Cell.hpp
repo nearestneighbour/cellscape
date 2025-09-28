@@ -20,7 +20,7 @@ public:
     int get_alpha() const;
     int get_hue() const;
 
-    bool act(int) const;
+    bool act(float) const;
     bool engage(Cell&, int, int = -1);
     bool fade(int);
 

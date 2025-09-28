@@ -17,9 +17,9 @@ Pos  Cell::get_pos()   const { return p; }
 int  Cell::get_alpha() const { return static_cast<int>(alpha); }
 int  Cell::get_hue()   const { return hue; }
 
-bool Cell::act(int prob) const {
+bool Cell::act(float prob) const {
     if (food) return false;
-    return alpha > prob * (std::rand() % 256);
+    return prob * alpha > std::rand() % 256;
 }
 
 bool Cell::engage(Cell& c, int maxdiff, int hueshift) {

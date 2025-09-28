@@ -30,7 +30,7 @@ void Config::load(std::string fname) {
         { "GRID",     [](const std::string& s, Config* c) { c->GRID     = std::stoi(s); } },
         { "FPS",      [](const std::string& s, Config* c) { c->FPS      = std::stoi(s); } },
         { "TITLE",    [](const std::string& s, Config* c) { c->TITLE    = s;            } },
-        { "NORM",     [](const std::string& s, Config* c) { c->NORM     = std::stoi(s); } },
+        { "PROB",     [](const std::string& s, Config* c) { c->PROB     = std::stof(s); } },
         { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
         { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
         { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stof(s); } },
@@ -79,7 +79,7 @@ void Config::print() const {
     std::cout << "GRID:     " << GRID     << std::endl;
     std::cout << "FPS:      " << FPS      << std::endl;
     std::cout << "TITLE:    " << TITLE    << std::endl;
-    std::cout << "NORM:     " << NORM     << std::endl;
+    std::cout << "PROB:     " << PROB     << std::endl;
     std::cout << "HUESHIFT: " << HUESHIFT << std::endl;
     std::cout << "MAXDIFF   " << MAXDIFF  << std::endl;
     std::cout << "FADE:     " << FADE     << std::endl;
