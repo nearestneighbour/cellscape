@@ -25,6 +25,8 @@ public:
     void draw();
     bool add(bool, bool, const Pos&, int = -1, unsigned char = 255);
     bool add(bool, bool, int, int, int = -1, unsigned char = 255);
+    
+    Pos random() const;
 };
 
 #endif

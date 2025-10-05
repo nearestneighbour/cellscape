@@ -21,7 +21,7 @@ void Config::load(std::string fname) {
     if (!f) {
         f.open("config/" + fname);
         if (!f)
-            { std::cerr << "Could not load config file " << fname << std::endl; exit(0); }
+            error("Could not load config file ", fname);
     }
 
     const std::unordered_map<std::string, void(*)(const std::string&, Config*)> ConfMap {
@@ -30,15 +30,18 @@ void Config::load(std::string fname) {
         { "GRID",     [](const std::string& s, Config* c) { c->GRID     = std::stoi(s); } },
         { "FPS",      [](const std::string& s, Config* c) { c->FPS      = std::stoi(s); } },
         { "TITLE",    [](const std::string& s, Config* c) { c->TITLE    = s;            } },
+        { "SEED",     [](const std::string& s, Config* c) { c->SEED     = std::stoi(s); } },
         { "PROB",     [](const std::string& s, Config* c) { c->PROB     = std::stof(s); } },
         { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
         { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
         { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stof(s); } },
+        { "RANDFOOD", [](const std::string& s, Config* c) { c->RANDFOOD = std::stoi(s); } },
         { "CELL",     [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             std::size_t ix4 = s.find(',', ix3+1), ix5 = s.find(',', ix4+1);
             if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
-                { std::cerr << "Invalid config line: " << s << std::endl; exit(0); }
+                error("Invalid config line: ", s);
+
             c->CELLS.push_back(Cell(
                 (s.substr(0, ix1) == "1"),
                 (s.substr(ix1+1, ix2) == "1"),
@@ -57,21 +60,20 @@ void Config::load(std::string fname) {
 
         std::size_t ix = ln.find('=');
         if (ix == std::string::npos)
-            { std::cerr << "Invalid config line: " << ln << std::endl; exit(0); }
+            error("Invalid config line: ", ln);
 
         key = ln.substr(0, ix);
         val = ln.substr(ix + 1);
 
         if (auto i = ConfMap.find(key); i != ConfMap.end())
-            { i->second(val, this); }
+            i->second(val, this);
         else
-            { std::cerr << "Unknown setting: " << key << std::endl; exit(0); }
+            error("Unknown setting: ", key);
     }
-}
 
-void Config::error(std::ostringstream& oss) const {
-    std::cerr << oss.str() << std::endl;
-    exit(0);
+    int maxfood = WINW * WINH / (GRID * GRID) - CELLS.size();
+    if (RANDFOOD > maxfood)
+        error("Too much food: ", RANDFOOD, "(max: ", maxfood, ")");
 }
 
 void Config::print() const {
@@ -79,12 +81,22 @@ void Config::print() const {
     std::cout << "GRID:     " << GRID     << std::endl;
     std::cout << "FPS:      " << FPS      << std::endl;
     std::cout << "TITLE:    " << TITLE    << std::endl;
+    std::cout << "SEED:     " << SEED     << std::endl;
     std::cout << "PROB:     " << PROB     << std::endl;
     std::cout << "HUESHIFT: " << HUESHIFT << std::endl;
     std::cout << "MAXDIFF   " << MAXDIFF  << std::endl;
     std::cout << "FADE:     " << FADE     << std::endl;
+    std::cout << "RANDFOOD: " << RANDFOOD << std::endl;
     std::cout << "CELLS:\n";
     for (const Cell& c : CELLS) {
         c.print();
     }
+}
+
+template<typename T, typename... R>
+void Config::error(const T& err, const R&... err1) {
+    std::cerr << err;
+    ((std::cerr << err1), ...);
+    std::cerr << std::endl;
+    exit(0);
 }

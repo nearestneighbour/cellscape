@@ -12,7 +12,13 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
     for (const Cell& c : cfg.CELLS) {
         GRID.emplace(c.get_pos(), c);
     }
-    std::srand(1);
+    for (int i = 0; i < CFG.RANDFOOD; i++) {
+        Pos p;
+        do {
+            p = random();
+        } while (GRID.find(p) != GRID.end());
+        GRID.emplace(p, Cell(false, true, p, 0, std::rand()));
+    }
 }
 
 void Grid::update() {
@@ -59,4 +65,8 @@ bool Grid::add(bool s, bool f, const Pos& p, int h, unsigned char a) {
 
 bool Grid::add(bool s, bool f, int x, int y, int h, unsigned char a) {
     return add(s, f, Pos(x / CFG.GRID, y / CFG.GRID), h, a);
+}
+
+Pos Grid::random() const {
+    return Pos(std::rand() % W, std::rand() % H);
 }

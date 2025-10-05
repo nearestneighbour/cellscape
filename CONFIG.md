@@ -14,10 +14,12 @@ WINH     | int    | 800       | Window height (px)
 GRID     | int    | 40        | Grid size (px)
 FPS      | int    | 30        | Frames per second
 TITLE    | string | CELLSCAPE | Window title
+SEED     | uint   | 0         | Random seed for std::rand(); 0 results in a randomized seed
 PROB     | float  | 0.1       | Cell action probability; when PROB = 1.0, a Cell with alpha 255 has 100% chance to act
 HUESHIFT | int    | 6         | Shift in hue when a cell replicates
 MAXDIFF  | int    | 30        | Max difference in hue in order for a cell to recognize another as one of their own
 FADE     | float  | 0.1       | Decrease in alpha, per frame; when FADE = 1.0, Cell lifetime is 255 frames maximum
+RANDFOOD | int    | 0         | How many (uniformly distributed) random food cells to place
 
 ### Placing cells in config
 

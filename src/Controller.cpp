@@ -1,3 +1,6 @@
+#include <cstdlib>
+#include <ctime>
+
 #include <SFML/Graphics.hpp>
 
 #include "Controller.hpp"
@@ -9,6 +12,10 @@ Controller::Controller(std::string fname) : Controller(Config(fname)) {}
 Controller::Controller(Config cfg) : CFG(cfg), GRID(CFG, WIN) {
     CFG.print();
     init_window();
+    if (CFG.SEED > 0)
+        std::srand(CFG.SEED);
+    else
+        std::srand(std::time(0));
 }
 
 void Controller::init_window() {
