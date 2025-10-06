@@ -1,17 +1,25 @@
 #include <cstdlib>
 #include <ctime>
+#include <sstream>
 
 #include <SFML/Graphics.hpp>
 
+#include "Cell.hpp"
 #include "Controller.hpp"
 
 Controller::Controller() : Controller(Config()) {}
 
 Controller::Controller(std::string fname) : Controller(Config(fname)) {}
 
-Controller::Controller(Config cfg) : CFG(cfg), GRID(CFG, WIN) {
+Controller::Controller(Config cfg) : CFG(cfg), TXT("", CFG.FONT), GRID(CFG, WIN) {
     CFG.print();
     init_window();
+
+    //TXT.setCharacterSize();
+    TXT.setPosition(5, 5);
+    TXT.setOutlineThickness(2);
+    TXT.setFont(CFG.FONT);
+
     if (CFG.SEED > 0)
         std::srand(CFG.SEED);
     else
@@ -41,6 +49,28 @@ void Controller::update(bool clear, bool disp) {
     if (clear) WIN.clear(sf::Color::Black);
     GRID.update();
     GRID.draw();
+
+    if (CFG.SHOWFPS) {
+        float time = CLK.restart().asSeconds();
+        float fps = 1.f / time;
+
+        std::ostringstream ss;
+        ss << fps;
+        TXT.setString("FPS: " + ss.str());
+    }
+
+    if (CFG.SHOWALPHA) {
+        const Cell* it = GRID.get(sf::Mouse::getPosition(WIN) / CFG.GRID);
+        if (it != NULL) {
+            std::ostringstream ss;
+            ss << it->get_alpha();
+            TXT.setString(TXT.getString() + "\nALPHA: " + ss.str());
+        }
+    }
+
+    if (CFG.SHOWFPS || CFG.SHOWALPHA)
+        WIN.draw(TXT);
+
     if (disp) WIN.display();
 }
 

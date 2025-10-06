@@ -13,6 +13,9 @@ class Controller {
     sf::RenderWindow WIN;
     void init_window();
 
+    sf::Text TXT;
+    sf::Clock CLK;
+
     Grid GRID;
 
     bool paused = false;

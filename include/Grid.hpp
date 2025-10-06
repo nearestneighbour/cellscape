@@ -14,9 +14,10 @@ class Grid {
     const int G, W, H;
     sf::RenderWindow& WIN;
     sf::RectangleShape R;
-
     std::unordered_map<Pos, Cell, Pos::Hash> GRID;
+
     typedef std::unordered_map<Pos, Cell, Pos::Hash>::iterator iterator;
+    typedef std::unordered_map<Pos, Cell, Pos::Hash>::const_iterator const_iterator;
 
 public:
     Grid(const Config&, sf::RenderWindow&);
@@ -25,8 +26,10 @@ public:
     void draw();
     bool add(bool, bool, const Pos&, int = -1, unsigned char = 255);
     bool add(bool, bool, int, int, int = -1, unsigned char = 255);
-    
+
+    const Cell* get(Pos) const;
     Pos random() const;
+
 };
 
 #endif

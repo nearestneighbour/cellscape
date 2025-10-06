@@ -9,9 +9,12 @@
 
 struct Config {
     int WINW = 800, WINH = 800, GRID = 40, FPS = 30;
-    std::string TITLE = "CELLSCAPE";
+    std::string TITLE = "CELLSCAPE", FONTNAME = "AlanSans-Bold.ttf";
+    sf::Font FONT;
 
-    unsigned int SEED = 0;
+    bool SHOWFPS = false, SHOWALPHA = false;
+
+    int SEED = 0;
     float PROB = 0.1;
     int HUESHIFT = 6, MAXDIFF = 30;
     float FADE = 0.1;

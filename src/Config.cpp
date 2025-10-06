@@ -25,18 +25,21 @@ void Config::load(std::string fname) {
     }
 
     const std::unordered_map<std::string, void(*)(const std::string&, Config*)> ConfMap {
-        { "WINW",     [](const std::string& s, Config* c) { c->WINW     = std::stoi(s); } },
-        { "WINH",     [](const std::string& s, Config* c) { c->WINH     = std::stoi(s); } },
-        { "GRID",     [](const std::string& s, Config* c) { c->GRID     = std::stoi(s); } },
-        { "FPS",      [](const std::string& s, Config* c) { c->FPS      = std::stoi(s); } },
-        { "TITLE",    [](const std::string& s, Config* c) { c->TITLE    = s;            } },
-        { "SEED",     [](const std::string& s, Config* c) { c->SEED     = std::stoi(s); } },
-        { "PROB",     [](const std::string& s, Config* c) { c->PROB     = std::stof(s); } },
-        { "HUESHIFT", [](const std::string& s, Config* c) { c->HUESHIFT = std::stoi(s); } },
-        { "MAXDIFF",  [](const std::string& s, Config* c) { c->MAXDIFF  = std::stoi(s); } },
-        { "FADE",     [](const std::string& s, Config* c) { c->FADE     = std::stof(s); } },
-        { "RANDFOOD", [](const std::string& s, Config* c) { c->RANDFOOD = std::stoi(s); } },
-        { "CELL",     [](const std::string& s, Config* c) {
+        { "WINW",      [](const std::string& s, Config* c) { c->WINW      = std::stoi(s); } },
+        { "WINH",      [](const std::string& s, Config* c) { c->WINH      = std::stoi(s); } },
+        { "GRID",      [](const std::string& s, Config* c) { c->GRID      = std::stoi(s); } },
+        { "FPS",       [](const std::string& s, Config* c) { c->FPS       = std::stoi(s); } },
+        { "TITLE",     [](const std::string& s, Config* c) { c->TITLE     = s;            } },
+        { "FONTNAME",  [](const std::string& s, Config* c) { c->FONTNAME  = s;            } },
+        { "SHOWFPS",   [](const std::string& s, Config* c) { c->SHOWFPS   = s == "1";     } },
+        { "SHOWALPHA", [](const std::string& s, Config* c) { c->SHOWALPHA = s == "1";     } },
+        { "SEED",      [](const std::string& s, Config* c) { c->SEED      = std::stoi(s); } },
+        { "PROB",      [](const std::string& s, Config* c) { c->PROB      = std::stof(s); } },
+        { "HUESHIFT",  [](const std::string& s, Config* c) { c->HUESHIFT  = std::stoi(s); } },
+        { "MAXDIFF",   [](const std::string& s, Config* c) { c->MAXDIFF   = std::stoi(s); } },
+        { "FADE",      [](const std::string& s, Config* c) { c->FADE      = std::stof(s); } },
+        { "RANDFOOD",  [](const std::string& s, Config* c) { c->RANDFOOD  = std::stoi(s); } },
+        { "CELL",      [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             std::size_t ix4 = s.find(',', ix3+1), ix5 = s.find(',', ix4+1);
             if (ix1 == std::string::npos || ix2 == std::string::npos || ix3 == std::string::npos)
@@ -71,22 +74,28 @@ void Config::load(std::string fname) {
             error("Unknown setting: ", key);
     }
 
+    if (!FONT.loadFromFile(FONTNAME))
+        error("Couldn't load font ", FONTNAME);
+
     int maxfood = WINW * WINH / (GRID * GRID) - CELLS.size();
     if (RANDFOOD > maxfood)
         error("Too much food: ", RANDFOOD, "(max: ", maxfood, ")");
 }
 
 void Config::print() const {
-    std::cout << "WIN:      " << WINW     << ", " << WINH << std::endl;
-    std::cout << "GRID:     " << GRID     << std::endl;
-    std::cout << "FPS:      " << FPS      << std::endl;
-    std::cout << "TITLE:    " << TITLE    << std::endl;
-    std::cout << "SEED:     " << SEED     << std::endl;
-    std::cout << "PROB:     " << PROB     << std::endl;
-    std::cout << "HUESHIFT: " << HUESHIFT << std::endl;
-    std::cout << "MAXDIFF   " << MAXDIFF  << std::endl;
-    std::cout << "FADE:     " << FADE     << std::endl;
-    std::cout << "RANDFOOD: " << RANDFOOD << std::endl;
+    std::cout << "WIN:       " << WINW      << ", " << WINH << std::endl;
+    std::cout << "GRID:      " << GRID      << std::endl;
+    std::cout << "FPS:       " << FPS       << std::endl;
+    std::cout << "TITLE:     " << TITLE     << std::endl;
+    std::cout << "FONTNAME:  " << FONTNAME  << std::endl;
+    std::cout << "SHOWFPS:   " << SHOWFPS   << std::endl;
+    std::cout << "SHOWALPHA: " << SHOWALPHA << std::endl;
+    std::cout << "SEED:      " << SEED      << std::endl;
+    std::cout << "PROB:      " << PROB      << std::endl;
+    std::cout << "HUESHIFT:  " << HUESHIFT  << std::endl;
+    std::cout << "MAXDIFF    " << MAXDIFF   << std::endl;
+    std::cout << "FADE:      " << FADE      << std::endl;
+    std::cout << "RANDFOOD:  " << RANDFOOD  << std::endl;
     std::cout << "CELLS:\n";
     for (const Cell& c : CELLS) {
         c.print();

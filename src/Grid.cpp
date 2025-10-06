@@ -22,12 +22,12 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
 }
 
 void Grid::update() {
-    for (Grid::iterator it = GRID.begin(); it != GRID.end();) {
+    for (iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
 
         if (c.act(CFG.PROB)) {
             Pos tgt = p + Pos::DIR[std::rand() % 4];
-            Grid::iterator itt = GRID.find(tgt);
+            iterator itt = GRID.find(tgt);
             while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {
                 tgt = p + Pos::DIR[std::rand() % 4];
                 itt = GRID.find(tgt);
@@ -65,6 +65,13 @@ bool Grid::add(bool s, bool f, const Pos& p, int h, unsigned char a) {
 
 bool Grid::add(bool s, bool f, int x, int y, int h, unsigned char a) {
     return add(s, f, Pos(x / CFG.GRID, y / CFG.GRID), h, a);
+}
+
+const Cell* Grid::get(Pos p) const {
+    const_iterator it = GRID.find(p);
+    if (it == GRID.end())
+        return NULL;
+    return &(it->second);
 }
 
 Pos Grid::random() const {
