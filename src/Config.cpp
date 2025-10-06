@@ -39,6 +39,7 @@ void Config::load(std::string fname) {
         { "MAXDIFF",   [](const std::string& s, Config* c) { c->MAXDIFF   = std::stoi(s); } },
         { "FADE",      [](const std::string& s, Config* c) { c->FADE      = std::stof(s); } },
         { "RANDFOOD",  [](const std::string& s, Config* c) { c->RANDFOOD  = std::stoi(s); } },
+        { "RANDSRC",   [](const std::string& s, Config* c) { c->RANDSRC   = std::stoi(s); } },
         { "CELL",      [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             std::size_t ix4 = s.find(',', ix3+1), ix5 = s.find(',', ix4+1);
@@ -77,9 +78,9 @@ void Config::load(std::string fname) {
     if (!FONT.loadFromFile(FONTNAME))
         error("Couldn't load font ", FONTNAME);
 
-    int maxfood = WINW * WINH / (GRID * GRID) - CELLS.size();
-    if (RANDFOOD > maxfood)
-        error("Too much food: ", RANDFOOD, "(max: ", maxfood, ")");
+    int maxfree = WINW * WINH / (GRID * GRID) - CELLS.size();
+    if (RANDFOOD + RANDSRC > maxfree)
+        error("Too much food and/or sources: ", RANDFOOD + RANDSRC, "(max: ", maxfree, ")");
 }
 
 void Config::print() const {
@@ -96,6 +97,7 @@ void Config::print() const {
     std::cout << "MAXDIFF    " << MAXDIFF   << std::endl;
     std::cout << "FADE:      " << FADE      << std::endl;
     std::cout << "RANDFOOD:  " << RANDFOOD  << std::endl;
+    std::cout << "RANDSRC:   " << RANDSRC   << std::endl;
     std::cout << "CELLS:\n";
     for (const Cell& c : CELLS) {
         c.print();

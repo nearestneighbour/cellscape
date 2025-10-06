@@ -19,6 +19,13 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
         } while (GRID.find(p) != GRID.end());
         GRID.emplace(p, Cell(false, true, p, 0, std::rand()));
     }
+    for (int i = 0; i < CFG.RANDSRC; i++) {
+        Pos p;
+        do {
+            p = random();
+        } while (GRID.find(p) != GRID.end());
+        GRID.emplace(p, Cell(true, false, p, std::rand(), 128 + (std::rand() % 128)));
+    }
 }
 
 void Grid::update() {

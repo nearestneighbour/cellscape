@@ -20,6 +20,7 @@ struct Config {
     float FADE = 0.1;
 
     int RANDFOOD = 0;
+    int RANDSRC = 0;
     std::list<Cell> CELLS{
         { true, false, 10, 10, 0, 255 },
         { false, true, 13, 13, 0, 200 },

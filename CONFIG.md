@@ -29,6 +29,7 @@ FADE      = 0.1
 
 # Generate random food scatter
 RANDFOOD  = 0
+RANDSRC   = 0
 
 # Manually specify pre-existing cells
 CELL      = 1, 0, 10, 10, 0, 255
@@ -70,6 +71,7 @@ FADE      | float  | 0.1       | Decrease in alpha, per frame; when FADE = 1.0, 
 Setting   | Type   | Default   | Description
 ----------|--------|-----------|------------
 RANDFOOD  | int    | 0         | How many (uniformly distributed) random food cells to place
+RANDSRC   | int    | 0         | How many (uniformly distributed) random sources to place
 
 #### Placing cells in config
 
