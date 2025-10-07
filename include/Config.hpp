@@ -18,6 +18,7 @@ struct Config {
     float PROB = 0.1;
     int HUESHIFT = 6, MAXDIFF = 30;
     float FADE = 0.1;
+    bool CLICKADD = true;
 
     int RANDFOOD = 0;
     int RANDSRC = 0;

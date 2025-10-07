@@ -17,12 +17,17 @@ Pos  Cell::get_pos()   const { return p; }
 int  Cell::get_alpha() const { return static_cast<int>(alpha); }
 int  Cell::get_hue()   const { return hue; }
 
-bool Cell::act(float prob) const {
+bool Cell::act(float prob, unsigned char c) {
     if (food) return false;
+    if (cycle == c) return false;
+    cycle = c;
     return prob * alpha > std::rand() % 256;
 }
 
 bool Cell::engage(Cell& c, int maxdiff, int hueshift) {
+    if (cycle == c.cycle)
+        return false;
+
     if (hueshift > 0) { // new cell
         c.hue = shift(hueshift);
         int diff = (alpha - c.alpha) / 2;
@@ -40,6 +45,7 @@ bool Cell::engage(Cell& c, int maxdiff, int hueshift) {
         if (!src) alpha -= diff;
         if (!c.src) c.alpha += diff;
     }
+    c.cycle = cycle;
     return true;
 }
 

@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <iostream>
 
 #include <SFML/Graphics.hpp>
 
@@ -29,10 +30,11 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
 }
 
 void Grid::update() {
+    cycle++;
     for (iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
 
-        if (c.act(CFG.PROB)) {
+        if (c.act(CFG.PROB, cycle)) {
             Pos tgt = p + Pos::DIR[std::rand() % 4];
             iterator itt = GRID.find(tgt);
             while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {

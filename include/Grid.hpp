@@ -15,6 +15,7 @@ class Grid {
     sf::RenderWindow& WIN;
     sf::RectangleShape R;
     std::unordered_map<Pos, Cell, Pos::Hash> GRID;
+    unsigned char cycle = 0;
 
     typedef std::unordered_map<Pos, Cell, Pos::Hash>::iterator iterator;
     typedef std::unordered_map<Pos, Cell, Pos::Hash>::const_iterator const_iterator;

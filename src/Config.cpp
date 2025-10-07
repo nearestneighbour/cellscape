@@ -38,6 +38,7 @@ void Config::load(std::string fname) {
         { "HUESHIFT",  [](const std::string& s, Config* c) { c->HUESHIFT  = std::stoi(s); } },
         { "MAXDIFF",   [](const std::string& s, Config* c) { c->MAXDIFF   = std::stoi(s); } },
         { "FADE",      [](const std::string& s, Config* c) { c->FADE      = std::stof(s); } },
+        { "CLICKADD",  [](const std::string& s, Config* c) { c->CLICKADD  = s == "1";     } },
         { "RANDFOOD",  [](const std::string& s, Config* c) { c->RANDFOOD  = std::stoi(s); } },
         { "RANDSRC",   [](const std::string& s, Config* c) { c->RANDSRC   = std::stoi(s); } },
         { "CELL",      [](const std::string& s, Config* c) {

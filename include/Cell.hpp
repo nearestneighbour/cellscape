@@ -9,6 +9,7 @@ class Cell {
 
     int hue;
     float alpha;
+    unsigned char cycle = 0;
 
 public:
     Cell(bool, bool, const Pos&, int, unsigned char);
@@ -20,7 +21,7 @@ public:
     int get_alpha() const;
     int get_hue() const;
 
-    bool act(float) const;
+    bool act(float, unsigned char = 0);
     bool engage(Cell&, int, int = -1);
     bool fade(int);
 
