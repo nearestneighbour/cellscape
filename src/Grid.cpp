@@ -35,19 +35,32 @@ void Grid::update() {
         auto& [p, c] = *it;
 
         if (c.act(CFG.PROB, cycle)) {
-            Pos tgt = p + Pos::DIR[std::rand() % 4];
-            iterator itt = GRID.find(tgt);
-            while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {
+            Pos tgt;
+            iterator itt;
+            bool found = false;
+            int d = std::rand() % 4;
+            for (int i = 0; i < 4; i++) {
+                tgt = p + Pos::DIR[(d + i) % 4];
+                itt = GRID.find(tgt);
+                if (tgt.inside(W, H)) {
+                    if (itt != GRID.end() && itt->second.is_source())
+                        continue;
+                    found = true;
+                }
+            }
+            if (!found) continue;
+
+            /*while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {
                 tgt = p + Pos::DIR[std::rand() % 4];
                 itt = GRID.find(tgt);
-            }
+            }*/
 
             if (itt != GRID.end()) {
                 Cell& peer = itt->second;
-                c.engage(peer, CFG.MAXDIFF);
+                c.engage(peer, CFG.MAXDIFF, CFG.HUESHIFT);
             } else {
                 Cell newcell(false, false, tgt, c.get_hue(), 0);
-                if (c.engage(newcell, CFG.MAXDIFF, CFG.HUESHIFT))
+                if (c.engage(newcell, CFG.MAXDIFF, CFG.HUESHIFT, true))
                     GRID.emplace(tgt, newcell);
             }
         }

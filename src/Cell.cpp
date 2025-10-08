@@ -24,11 +24,13 @@ bool Cell::act(float prob, unsigned char c) {
     return prob * alpha > std::rand() % 256;
 }
 
-bool Cell::engage(Cell& c, int maxdiff, int hueshift) {
+bool Cell::engage(Cell& c, int maxdiff, int hueshift, bool newcell) {
     if (cycle == c.cycle)
         return false;
+    if (food)
+        return false;
 
-    if (hueshift > 0) { // new cell
+    if (newcell) {
         c.hue = shift(hueshift);
         int diff = (alpha - c.alpha) / 2;
         if (!src) alpha -= diff;

@@ -22,7 +22,7 @@ public:
     int get_hue() const;
 
     bool act(float, unsigned char = 0);
-    bool engage(Cell&, int, int = -1);
+    bool engage(Cell&, int, int, bool = false);
     bool fade(int);
 
     sf::Color rgba() const;
