@@ -38,6 +38,7 @@ void Config::load(std::string fname) {
         { "HUESHIFT",  [](const std::string& s, Config* c) { c->HUESHIFT  = std::stoi(s); } },
         { "MAXDIFF",   [](const std::string& s, Config* c) { c->MAXDIFF   = std::stoi(s); } },
         { "FADE",      [](const std::string& s, Config* c) { c->FADE      = std::stof(s); } },
+        { "TAKEALL",   [](const std::string& s, Config* c) { c->TAKEALL   = s == "1";     } },
         { "CLICKADD",  [](const std::string& s, Config* c) { c->CLICKADD  = s == "1";     } },
         { "RANDFOOD",  [](const std::string& s, Config* c) { c->RANDFOOD  = std::stoi(s); } },
         { "RANDSRC",   [](const std::string& s, Config* c) { c->RANDSRC   = std::stoi(s); } },
@@ -95,13 +96,17 @@ void Config::print() const {
     std::cout << "SEED:      " << SEED      << std::endl;
     std::cout << "PROB:      " << PROB      << std::endl;
     std::cout << "HUESHIFT:  " << HUESHIFT  << std::endl;
-    std::cout << "MAXDIFF    " << MAXDIFF   << std::endl;
+    std::cout << "MAXDIFF:   " << MAXDIFF   << std::endl;
     std::cout << "FADE:      " << FADE      << std::endl;
+    std::cout << "TAKEALL:   " << TAKEALL   << std::endl;
+    std::cout << "CLICKADD:  " << CLICKADD  << std::endl;
     std::cout << "RANDFOOD:  " << RANDFOOD  << std::endl;
     std::cout << "RANDSRC:   " << RANDSRC   << std::endl;
-    std::cout << "CELLS:\n";
-    for (const Cell& c : CELLS) {
-        c.print();
+
+    if (CELLS.size() > 0) {
+        std::cout << "CELLS:\n";
+        for (const Cell& c : CELLS)
+            c.print();
     }
 }
 

@@ -10,6 +10,8 @@
 Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
                                                         W(CFG.WINW/G), H(CFG.WINH/G),
                                                         WIN(win), R(sf::Vector2f(G, G)) {
+    Cell::CFG = &cfg;
+
     for (const Cell& c : cfg.CELLS) {
         GRID.emplace(c.get_pos(), c);
     }
@@ -34,7 +36,7 @@ void Grid::update() {
     for (iterator it = GRID.begin(); it != GRID.end();) {
         auto& [p, c] = *it;
 
-        if (c.act(CFG.PROB, cycle)) {
+        if (c.act(cycle)) {
             Pos tgt;
             iterator itt;
             bool found = false;
@@ -50,22 +52,17 @@ void Grid::update() {
             }
             if (!found) continue;
 
-            /*while ((!tgt.inside(W, H)) || (itt != GRID.end() && itt->second.is_source())) {
-                tgt = p + Pos::DIR[std::rand() % 4];
-                itt = GRID.find(tgt);
-            }*/
-
             if (itt != GRID.end()) {
                 Cell& peer = itt->second;
-                c.engage(peer, CFG.MAXDIFF, CFG.HUESHIFT);
+                c.engage(peer);
             } else {
                 Cell newcell(false, false, tgt, c.get_hue(), 0);
-                if (c.engage(newcell, CFG.MAXDIFF, CFG.HUESHIFT, true))
+                if (c.engage(newcell, true))
                     GRID.emplace(tgt, newcell);
             }
         }
 
-        if (c.fade(CFG.FADE))
+        if (c.fade())
             it = GRID.erase(it);
         else
             it++;

@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "Cell.hpp"
+#include "Config.hpp"
 
 Cell::Cell(bool s, bool f, const Pos& p, int h, unsigned char a)
 : src(s), food(f), p(p), hue(normalize(h)), alpha(a) {}
@@ -17,31 +18,38 @@ Pos  Cell::get_pos()   const { return p; }
 int  Cell::get_alpha() const { return static_cast<int>(alpha); }
 int  Cell::get_hue()   const { return hue; }
 
-bool Cell::act(float prob, unsigned char c) {
+bool Cell::act(unsigned char c) {
     if (food) return false;
     if (cycle == c) return false;
     cycle = c;
-    return prob * alpha > std::rand() % 256;
+    return CFG->PROB * alpha > std::rand() % 256;
 }
 
-bool Cell::engage(Cell& c, int maxdiff, int hueshift, bool newcell) {
+bool Cell::engage(Cell& c, bool newcell) {
     if (cycle == c.cycle)
         return false;
     if (food)
         return false;
 
     if (newcell) {
-        c.hue = shift(hueshift);
+        c.hue = shift(CFG->HUESHIFT);
         int diff = (alpha - c.alpha) / 2;
         if (!src) alpha -= diff;
         c.alpha = diff;
     } else if (c.food) {
         c.food = false;
         c.hue = hue;
-    } else if (diff(c) > maxdiff){ // TODO: make stochastic
-        if (alpha < c.alpha) // TODO; cost function for attack (e.g. diminish both by 20%)
+    } else if (diff(c) > CFG->MAXDIFF) {
+        if (alpha < c.alpha)
             return false;
-        c.hue = hue;
+        if (CFG->TAKEALL) {
+            c.hue = hue;
+        } else {
+            alpha -= c.alpha;
+            int diff = alpha / 2;
+            if (!src) alpha -= diff;
+            c.alpha = diff;
+        }
     } else {
         int diff = (alpha - c.alpha) / 2;
         if (!src) alpha -= diff;
@@ -51,9 +59,9 @@ bool Cell::engage(Cell& c, int maxdiff, int hueshift, bool newcell) {
     return true;
 }
 
-bool Cell::fade(int f) {
+bool Cell::fade() {
     if (src) return false;
-    alpha -= f;
+    alpha -= CFG->FADE;
     return (alpha <= 1);
 }
 
@@ -94,6 +102,8 @@ int Cell::diff(Cell& c) const {
 void Cell::print() const {
     std::cout << "  " << src << "," << food << "," << p.x << "," << p.y<< "," << hue << "," << (int)alpha << std::endl;
 }
+
+const Config* Cell::CFG;
 
 int Cell::normalize(int h) {
     h = h % 360;
