@@ -53,26 +53,28 @@ void Controller::update(bool clear, bool disp) {
     GRID.update();
     GRID.draw();
 
-    if (CFG.SHOWFPS) {
-        float time = CLK.restart().asSeconds();
-        float fps = 1.f / time;
-
+    if (CFG.SHOWFPS || CFG.SHOWCELL) {
         std::ostringstream ss;
-        ss << fps;
-        TXT.setString("FPS: " + ss.str());
-    }
 
-    if (CFG.SHOWALPHA) {
-        const Cell* it = GRID.get(sf::Mouse::getPosition(WIN) / CFG.GRID);
-        if (it != NULL) {
-            std::ostringstream ss;
-            ss << it->get_alpha();
-            TXT.setString(TXT.getString() + "\nALPHA: " + ss.str());
+        if (CFG.SHOWFPS) {
+            float time = CLK.restart().asSeconds();
+            float fps = 1.f / time;
+            ss << "FPS: " << fps << std::endl;
         }
-    }
 
-    if (CFG.SHOWFPS || CFG.SHOWALPHA)
+        if (CFG.SHOWCELL) {
+            const Cell* it = GRID.get(sf::Mouse::getPosition(WIN) / CFG.GRID);
+            if (it != NULL) {
+                ss << "ALPHA: " << it->get_alpha() << std::endl;
+                ss << "HUE: " << it->get_hue() << std::endl;
+                ss << "SRC: " << it->is_source() << std::endl;
+                ss << "FOOD: " << it->is_food() << std::endl;
+            }
+        }
+
+        TXT.setString(ss.str());
         WIN.draw(TXT);
+    }
 
     if (disp) WIN.display();
 }

@@ -12,7 +12,7 @@ struct Config {
     std::string TITLE = "CELLSCAPE", FONTNAME = "AlanSans-Bold.ttf";
     sf::Font FONT;
 
-    bool SHOWFPS = false, SHOWALPHA = false;
+    bool SHOWFPS = false, SHOWCELL = false;
 
     int SEED = 0;
     float PROB = 0.1;

@@ -32,7 +32,7 @@ void Config::load(std::string fname) {
         { "TITLE",     [](const std::string& s, Config* c) { c->TITLE     = s;            } },
         { "FONTNAME",  [](const std::string& s, Config* c) { c->FONTNAME  = s;            } },
         { "SHOWFPS",   [](const std::string& s, Config* c) { c->SHOWFPS   = s == "1";     } },
-        { "SHOWALPHA", [](const std::string& s, Config* c) { c->SHOWALPHA = s == "1";     } },
+        { "SHOWCELL",  [](const std::string& s, Config* c) { c->SHOWCELL  = s == "1";     } },
         { "SEED",      [](const std::string& s, Config* c) { c->SEED      = std::stoi(s); } },
         { "PROB",      [](const std::string& s, Config* c) { c->PROB      = std::stof(s); } },
         { "HUESHIFT",  [](const std::string& s, Config* c) { c->HUESHIFT  = std::stoi(s); } },
@@ -92,7 +92,7 @@ void Config::print() const {
     std::cout << "TITLE:     " << TITLE     << std::endl;
     std::cout << "FONTNAME:  " << FONTNAME  << std::endl;
     std::cout << "SHOWFPS:   " << SHOWFPS   << std::endl;
-    std::cout << "SHOWALPHA: " << SHOWALPHA << std::endl;
+    std::cout << "SHOWCELL:  " << SHOWCELL  << std::endl;
     std::cout << "SEED:      " << SEED      << std::endl;
     std::cout << "PROB:      " << PROB      << std::endl;
     std::cout << "HUESHIFT:  " << HUESHIFT  << std::endl;
