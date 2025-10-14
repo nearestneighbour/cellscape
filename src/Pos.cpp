@@ -32,6 +32,10 @@ bool Pos::inside(int w, int h) const {
     return (x >= 0 && y >= 0 && x < w && y < h);
 }
 
+bool Pos::valid() const {
+    return (x >= 0 && y >= 0);
+}
+
 const Pos Pos::DIR[4] = { {0, 1}, {1, 0}, {0, -1}, {-1, 0} };
 
 std::size_t Pos::Hash::operator()(const Pos& p) const {

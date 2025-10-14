@@ -11,7 +11,7 @@ Controller::Controller() : Controller(Config()) {}
 Controller::Controller(std::string fname) : Controller(Config(fname)) {}
 
 Controller::Controller(Config cfg) : CFG(cfg), TXT("", CFG.FONT), GRID(CFG, WIN) {
-    CFG.print();
+    if (CFG.PRINTCFG) CFG.print();
     init_window();
 
     //TXT.setCharacterSize();
@@ -43,11 +43,16 @@ void Controller::handle_events(sf::Event &ev) {
 void Controller::update(bool clear, bool disp) {
     if (paused) return;
 
+    if (CFG.GENFOOD > 0 && static_cast<double>(std::rand()) / RAND_MAX < CFG.GENFOOD) {
+        if (Pos p = GRID.random(true); p.valid())
+            GRID.add(false, true, p, 0, std::rand() % 256);
+    }
+
     if (clear) WIN.clear(sf::Color::Black);
     GRID.update();
     GRID.draw();
 
-    if (CFG.SHOWFPS || CFG.SHOWCELL) {
+    if (CFG.SHOWFPS || CFG.SHOWNUM || CFG.SHOWCELL) {
         std::ostringstream ss;
 
         if (CFG.SHOWFPS) {
@@ -56,13 +61,17 @@ void Controller::update(bool clear, bool disp) {
             ss << "FPS: " << fps << std::endl;
         }
 
+        if (CFG.SHOWNUM) {
+            ss << "CELLS: " << GRID.size() << std::endl;
+        }
+
         if (CFG.SHOWCELL) {
             const Cell* it = GRID.get(sf::Mouse::getPosition(WIN) / CFG.GRID);
             if (it != NULL) {
-                ss << "ALPHA: " << it->get_alpha() << std::endl;
-                ss << "HUE: " << it->get_hue() << std::endl;
-                ss << "SRC: " << it->is_source() << std::endl;
-                ss << "FOOD: " << it->is_food() << std::endl;
+                ss << "ALPHA: "  << it->get_alpha() << std::endl;
+                ss << "HUE: "    << it->get_hue()   << std::endl;
+                ss << "SOURCE: " << it->is_source() << std::endl;
+                ss << "FOOD: "   << it->is_food()   << std::endl;
             }
         }
 

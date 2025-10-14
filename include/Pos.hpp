@@ -25,6 +25,7 @@ struct Pos {
     Pos operator*(float) const;
     Pos operator/(float) const;
     bool inside(int, int) const;
+    bool valid() const;
 
     static const Pos DIR[4];
 

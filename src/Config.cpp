@@ -34,6 +34,7 @@ void Config::load(std::string fname) {
         { "FONTNAME",  [](const std::string& s, Config* c) { c->FONTNAME  = s;            } },
         { "SHOWFPS",   [](const std::string& s, Config* c) { c->SHOWFPS   = s == "1";     } },
         { "SHOWCELL",  [](const std::string& s, Config* c) { c->SHOWCELL  = s == "1";     } },
+        { "PRINTCFG",  [](const std::string& s, Config* c) { c->PRINTCFG  = s == "1";     } },
         { "SEED",      [](const std::string& s, Config* c) { c->SEED      = std::stoi(s); } },
         { "PROB",      [](const std::string& s, Config* c) { c->PROB      = std::stof(s); } },
         { "HUESHIFT",  [](const std::string& s, Config* c) { c->HUESHIFT  = std::stoi(s); } },
@@ -43,6 +44,7 @@ void Config::load(std::string fname) {
         { "CLICKADD",  [](const std::string& s, Config* c) { c->CLICKADD  = s == "1";     } },
         { "RANDFOOD",  [](const std::string& s, Config* c) { c->RANDFOOD  = std::stoi(s); } },
         { "RANDSRC",   [](const std::string& s, Config* c) { c->RANDSRC   = std::stoi(s); } },
+        { "GENFOOD",   [](const std::string& s, Config* c) { c->GENFOOD   = std::stof(s); } },
         { "CELL",      [](const std::string& s, Config* c) {
             std::size_t ix1 = s.find(','), ix2 = s.find(',', ix1+1), ix3 = s.find(',', ix2+1);
             std::size_t ix4 = s.find(',', ix3+1), ix5 = s.find(',', ix4+1);
@@ -99,6 +101,7 @@ void Config::print() const {
     std::cout << "FONTNAME:  " << FONTNAME  << std::endl;
     std::cout << "SHOWFPS:   " << SHOWFPS   << std::endl;
     std::cout << "SHOWCELL:  " << SHOWCELL  << std::endl;
+    std::cout << "PRINTCFG:  " << PRINTCFG  << std::endl;
     std::cout << "SEED:      " << SEED      << std::endl;
     std::cout << "PROB:      " << PROB      << std::endl;
     std::cout << "HUESHIFT:  " << HUESHIFT  << std::endl;
@@ -108,6 +111,7 @@ void Config::print() const {
     std::cout << "CLICKADD:  " << CLICKADD  << std::endl;
     std::cout << "RANDFOOD:  " << RANDFOOD  << std::endl;
     std::cout << "RANDSRC:   " << RANDSRC   << std::endl;
+    std::cout << "GENFOOD:   " << GENFOOD   << std::endl;
 
     if (CELLS.size() > 0) {
         std::cout << "CELLS:\n";

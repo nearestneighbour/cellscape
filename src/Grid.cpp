@@ -12,22 +12,16 @@ Grid::Grid(const Config& cfg, sf::RenderWindow& win) :  CFG(cfg), G(CFG.GRID),
                                                         WIN(win), R(sf::Vector2f(G, G)) {
     Cell::CFG = &cfg;
 
-    for (const Cell& c : cfg.CELLS) {
-        GRID.emplace(c.get_pos(), c);
-    }
     for (int i = 0; i < CFG.RANDFOOD; i++) {
-        Pos p;
-        do {
-            p = random();
-        } while (GRID.find(p) != GRID.end());
-        GRID.emplace(p, Cell(false, true, p, 0, std::rand()));
+        if (Pos p = random(true); p.valid())
+            GRID.emplace(p, Cell(false, true, p, 0, std::rand()));
     }
     for (int i = 0; i < CFG.RANDSRC; i++) {
-        Pos p;
-        do {
-            p = random();
-        } while (GRID.find(p) != GRID.end());
-        GRID.emplace(p, Cell(true, false, p, std::rand(), 128 + (std::rand() % 128)));
+        if (Pos p = random(true); p.valid())
+            GRID.emplace(p, Cell(true, false, p, std::rand(), 128 + (std::rand() % 128)));
+    }
+    for (const Cell& c : cfg.CELLS) {
+        GRID.emplace(c.get_pos(), c);
     }
 }
 
@@ -93,6 +87,21 @@ const Cell* Grid::get(Pos p) const {
     return &(it->second);
 }
 
-Pos Grid::random() const {
-    return Pos(std::rand() % W, std::rand() % H);
+Pos Grid::random(bool empty) const {
+    if (!empty)
+        return Pos(std::rand() % W, std::rand() % H);
+    if (GRID.size() == (W * H / (G * G)))
+        return Pos(-1, -1);
+
+    Pos p;
+    do {
+        p.x = std::rand() % W;
+        p.y = std::rand() % H;
+    } while (GRID.find(p) != GRID.end());
+
+    return p;
+}
+
+int Grid::size() const {
+    return GRID.size();
 }

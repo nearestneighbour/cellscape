@@ -12,7 +12,7 @@ struct Config {
     std::string TITLE = "CELLSCAPE", FONTNAME = "AlanSans-Bold.ttf";
     sf::Font FONT;
 
-    bool SHOWFPS = false, SHOWCELL = false;
+    bool SHOWFPS = false, SHOWNUM = false, SHOWCELL = false, PRINTCFG = false;
 
     int SEED = 0;
     float PROB = 0.1;
@@ -22,6 +22,8 @@ struct Config {
 
     int RANDFOOD = 0;
     int RANDSRC = 0;
+    float GENFOOD = 0;
+
     std::list<Cell> CELLS{
         { true, false, 10, 10, 0, 255 },
         { false, true, 13, 13, 0, 200 },

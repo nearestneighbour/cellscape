@@ -11,7 +11,7 @@
 
 class Grid {
     const Config& CFG;
-    const int G, W, H;
+    const unsigned int G, W, H;
     sf::RenderWindow& WIN;
     sf::RectangleShape R;
     std::unordered_map<Pos, Cell, Pos::Hash> GRID;
@@ -29,7 +29,8 @@ public:
     bool add(bool, bool, int, int, int = -1, unsigned char = 255);
 
     const Cell* get(Pos) const;
-    Pos random() const;
+    Pos random(bool = false) const;
+    int size() const;
 
 };
 
