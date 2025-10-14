@@ -1,5 +1,4 @@
 #include <cstdlib>
-#include <ctime>
 #include <sstream>
 
 #include <SFML/Graphics.hpp>
@@ -19,11 +18,6 @@ Controller::Controller(Config cfg) : CFG(cfg), TXT("", CFG.FONT), GRID(CFG, WIN)
     TXT.setPosition(5, 5);
     TXT.setOutlineThickness(2);
     TXT.setFont(CFG.FONT);
-
-    if (CFG.SEED > 0)
-        std::srand(CFG.SEED);
-    else
-        std::srand(std::time(0));
 }
 
 void Controller::init_window() {

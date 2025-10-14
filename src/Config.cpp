@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <ctime>
 #include <fstream>
 #include <iostream>
 #include <list>
@@ -83,6 +84,11 @@ void Config::load(std::string fname) {
     int maxfree = WINW * WINH / (GRID * GRID) - CELLS.size();
     if (RANDFOOD + RANDSRC > maxfree)
         error("Too much food and/or sources: ", RANDFOOD + RANDSRC, "(max: ", maxfree, ")");
+
+    if (SEED > 0)
+        std::srand(SEED);
+    else
+        std::srand(std::time(0));
 }
 
 void Config::print() const {
