@@ -1,0 +1,18 @@
+Config::RANDFOOD,RANDSRC                        Cell::random ?
+Controller::handle_events::add                  Cell::random ?
+
+Cell::act		a, PROB
+Cell::engage
+	spread		a, HUESHIFT
+	attack		a, c.a, MAXDIFF, TAKEALL
+	divide		a, c.a
+Cell::fade		a
+Cell::shift		HUESHIFT
+
+
+Grid::add_random
+Cell::act				decel
+Cell::engage->shift		normal
+Cell::engage->diff		accel
+Cell::engage->alpha		some kind of s-curve?
+Cell::engage->share		linear

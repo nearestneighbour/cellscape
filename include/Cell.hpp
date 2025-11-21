@@ -1,6 +1,7 @@
 #ifndef CS_CELL_HPP
 #define CS_CELL_HPP
 
+#include "Curve.hpp"
 #include "Pos.hpp"
 
 class Config;
@@ -12,6 +13,8 @@ class Cell {
     int hue;
     float alpha;
     unsigned char cycle = 0;
+
+    static Curve CellCurve;
 
 public:
     Cell(bool, bool, const Pos&, int, unsigned char);

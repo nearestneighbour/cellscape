@@ -2,6 +2,7 @@
 
 ### Medium stuff
 * Populate README.md
+* Implement Doxygen documentation
 
 ### Small stuff
 * Make cell sharing and conquering stochastic processes

@@ -51,9 +51,11 @@ bool Cell::engage(Cell& c, bool newcell) {
             c.alpha = diff;
         }
     } else {
-        int diff = (alpha - c.alpha) / 2;
-        if (!src) alpha -= diff;
-        if (!c.src) c.alpha += diff;
+        if (!c.src) {
+            int diff = (alpha - c.alpha) / 2;
+            if (!src) alpha -= diff;
+            c.alpha += diff;
+        }
     }
     c.cycle = cycle;
     return true;
